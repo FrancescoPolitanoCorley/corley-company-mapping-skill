@@ -23,7 +23,7 @@
     --sans:ui-sans-serif,"Segoe UI",Roboto,Helvetica,sans-serif;
   }
   *{box-sizing:border-box}
-  body{font-family:var(--sans); color:var(--ink); background:var(--paper); margin:0; line-height:1.55; -webkit-font-smoothing:antialiased;}
+  body{font-family:var(--sans); color:var(--ink); background:var(--paper); margin:0; line-height:1.6; -webkit-font-smoothing:antialiased;}
   .wrap{max-width:1080px; margin:0 auto; padding:0 24px 64px;}
   .mast{position:sticky; top:0; z-index:10; background:var(--navy); color:#fff; padding:14px 24px; box-shadow:0 1px 0 rgba(0,0,0,.15);}
   .mast .inner{max-width:1080px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 16px;}
@@ -44,7 +44,7 @@
   .co-name a{color:inherit; text-decoration:none;}
   .co-name a:hover{text-decoration:underline;}
   .sector-h{font-size:.74rem; text-transform:uppercase; letter-spacing:2px; color:var(--accent); font-family:var(--mono); margin:42px 0 14px; padding-bottom:6px; border-bottom:1px solid var(--line);}
-  .co{background:var(--card); border:1px solid var(--line); border-radius:12px; margin:0 0 26px; overflow:hidden; box-shadow:0 1px 2px rgba(20,40,60,.05);}
+  .co{background:var(--card); border:1px solid var(--line); border-radius:12px; margin:0 0 34px; overflow:hidden; box-shadow:0 1px 2px rgba(20,40,60,.05);}
   .co__head{display:flex; gap:16px; align-items:flex-start; justify-content:space-between; padding:20px 24px 16px; border-bottom:1px solid var(--line-2);}
   .co__head h3{font-family:var(--serif); font-weight:600; font-size:1.4rem; margin:0; color:var(--ink);}
   .co__alias{font-family:var(--sans); font-weight:400; font-size:.8rem; color:var(--muted); border:1px solid var(--line); border-radius:20px; padding:1px 9px; vertical-align:middle; margin-left:8px;}
@@ -54,21 +54,23 @@
   .quick a{color:var(--navy-2); text-decoration:none; background:#f1f4f7; border:1px solid #e1e8ee; border-radius:16px; padding:2px 10px; margin:0 6px 4px 0; display:inline-block;}
   .quick a:hover{background:#e7eef4;}
   .stats{display:grid; grid-template-columns:repeat(6,1fr); gap:0; border-bottom:1px solid var(--line-2); background:#fbfaf7;}
-  .stats > div{padding:12px 14px; border-right:1px solid var(--line-2);}
+  .stats > div{padding:14px; border-right:1px solid var(--line-2);}
   .stats > div:last-child{border-right:0;}
   .stats dt{font-family:var(--mono); font-size:.6rem; text-transform:uppercase; letter-spacing:.8px; color:var(--muted); margin:0 0 3px;}
   .stats dd{margin:0; font-size:.86rem; font-weight:600; color:var(--ink); line-height:1.3;}
-  .why{display:flex; gap:10px; align-items:baseline; padding:11px 24px; background:#fff8ef; border-bottom:1px solid var(--line-2); font-size:.88rem; color:#5a3a1a;}
+  .why{display:flex; gap:10px; align-items:baseline; padding:14px 24px; background:#fff8ef; border-bottom:1px solid var(--line-2); font-size:.88rem; color:#5a3a1a;}
   .why b{font-family:var(--mono); font-size:.6rem; text-transform:uppercase; letter-spacing:.8px; color:var(--warn);}
   .co__body{display:block;}
-  .main{padding:18px 24px;}
-  .rail{display:block; padding:18px 24px; background:var(--accent-soft); border-top:1px solid var(--line-2);}
-  .row{display:grid; grid-template-columns:96px 1fr; gap:12px; margin:0 0 12px; align-items:baseline;}
-  .row .lab{font-family:var(--mono); font-size:.62rem; text-transform:uppercase; letter-spacing:.7px; color:var(--navy-2); padding-top:2px;}
-  .row .val{font-size:.9rem; color:#2c3744;}
-  .val .sub{color:var(--muted); font-size:.84em;}
+  .main{padding:22px 24px;}
+  .rail{display:block; padding:22px 24px; background:var(--accent-soft); border-top:1px solid var(--line-2);}
+  .row{display:grid; grid-template-columns:110px 1fr; gap:16px; margin:0 0 16px; align-items:baseline;}
+  .row .lab{font-family:var(--mono); font-size:.66rem; font-weight:600; text-transform:uppercase; letter-spacing:.7px; color:var(--navy-2); padding-top:2px;}
+  .row .val{font-size:.9rem; color:#2c3744; max-width:72ch;}
+  .val ul{margin:6px 0 0; padding-left:18px;}
+  .val li{margin:0 0 4px;}
+  .val .sub{color:var(--muted); font-size:.84em; display:block; margin-top:3px;}
   .rail h4{font-family:var(--mono); font-size:.66rem; text-transform:uppercase; letter-spacing:1.2px; color:var(--accent); margin:0 0 12px; padding-bottom:7px; border-bottom:1px solid #ecd9cd;}
-  .rail .row{grid-template-columns:96px 1fr;}
+  .rail .row{grid-template-columns:110px 1fr;}
   .rail .row .lab{color:var(--accent);}
   .org{border:1px solid var(--line-2); border-radius:8px; overflow:hidden; margin:0 0 14px;}
   .orglab{font-family:var(--mono); font-size:.62rem; text-transform:uppercase; letter-spacing:.7px; color:var(--navy-2); margin:6px 0 8px;}
@@ -92,7 +94,7 @@
   .node .c a{color:var(--navy-2); text-decoration:none;}
   .li{display:inline-block; font-family:var(--mono); font-size:.58rem; font-weight:700; color:#0a66c2; border:1px solid #cfe0f0; border-radius:4px; padding:0 5px; text-decoration:none; margin-left:3px; vertical-align:middle;}
   .li:hover{background:#eaf2fb;}
-  .gap{margin:4px 24px 0; padding:12px 16px; background:#fcfaf5; border:1px dashed #d8c9a8; border-radius:8px; font-size:.85rem; color:#5a4a2a;}
+  .gap{margin:12px 24px 0; padding:14px 18px; background:#fcfaf5; border:1px dashed #d8c9a8; border-radius:8px; font-size:.85rem; color:#5a4a2a;}
   .gap .lab{font-family:var(--mono); font-size:.62rem; text-transform:uppercase; letter-spacing:.7px; color:var(--s); display:block; margin-bottom:3px;}
   .src{padding:14px 24px 20px; display:flex; flex-wrap:wrap; gap:8px; align-items:center;}
   .src .lab{font-family:var(--mono); font-size:.62rem; text-transform:uppercase; letter-spacing:.7px; color:var(--muted); margin-right:4px;}
@@ -148,7 +150,7 @@
 <div class="wrap">
 
   <p class="lead">
-    Angolo: <b>{angolo}</b>. Tier {Standard/Deep} · aggiornato {data} · fonti: lead Drive Corley + web pubblico.
+    Angolo: <b>{angolo}</b>. Tier {Standard/Deep/Strategica} · aggiornato {data} · fonti: lead Drive Corley + web pubblico.
     La tabella è ordinata per priorità: è una coda di lavoro, non un elenco.
   </p>
 
@@ -202,6 +204,11 @@
         <div class="row"><span class="lab">Finanza</span><span class="val">Ricavi e utile datati con label; situazione finanziaria; salute. <span class="t t--d">Dato</span></span></div>
         <div class="row"><span class="lab">Tech &amp; AI</span><span class="val">Maturità cloud, iniziative AI pubbliche, incumbent/stack attuale. <span class="t t--d">Dato</span></span></div>
         <div class="row"><span class="lab">AWS</span><span class="val">Legame con AWS o cloud concorrente. <span class="t t--d">Dato</span></span></div>
+        <!-- I due blocchi seguenti compaiono SOLO nel tier Strategica: rimuoverli negli altri tier -->
+        <div class="row"><span class="lab">Procurement &amp; canale</span><span class="val">Portale fornitori (link, entità titolare) · processo acquisti · eventi e fiere. <span class="t t--d">Dato</span></span></div>
+        <div class="row"><span class="lab">Relazione AWS</span><span class="val">Solo dati dal web; il resto è aperto. <span class="t t--i">Da chiedere ad AWS</span>
+          <ul><li>Chi è l'account manager sull'azienda?</li><li>Spending attuale e progetti in corso?</li><li>Quali partner ci stanno lavorando e quanto è ingaggiato l'AM?</li></ul>
+        </span></div>
 
         <p class="orglab">Organigramma &amp; contatti</p>
         <div class="org">

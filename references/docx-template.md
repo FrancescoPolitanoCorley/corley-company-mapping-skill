@@ -44,6 +44,12 @@ Link rapidi: [sito](url) · [LinkedIn azienda](url) · [GitHub/docs](url) · [bi
 {paragrafo: maturità cloud, stack, iniziative AI, incumbent}
 
 ## Legame con AWS
+
+## Procurement e canale d'ingresso        ← solo Strategica
+{portale fornitori con link ed entità titolare; processo acquisti; eventi e fiere}
+
+## Relazione AWS        ← solo Strategica
+{solo dati web; il resto "[Da chiedere ad AWS]"; in coda la lista di domande per il referente AWS. MAI le risposte del referente: sono nota locale, non entrano nel documento condiviso}
 {paragrafo}
 
 ## Persone e contatti

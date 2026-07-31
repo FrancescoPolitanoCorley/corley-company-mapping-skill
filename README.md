@@ -32,7 +32,7 @@ La skill è questo repository: il file `SKILL.md` ha il frontmatter (`name`, `de
 Clona il repository e copia la skill in una delle directory che Claude Code legge (la cartella installata deve chiamarsi `corley-company-mapping`, come il `name` nel frontmatter):
 
 ```bash
-git clone git@github.com:FrancescoPolitanoCorley/corley-company-mapping-skill.git
+# questa skill vive nel repo corley-sales-os (skills/corley-company-mapping)
 
 # A livello utente (disponibile in tutte le sessioni)
 mkdir -p ~/.claude/skills
@@ -69,32 +69,32 @@ Frase tipo: *"mappa queste aziende: …"*, *"qualifica questi lead"*, *"prepara 
 
 **Consiglio operativo: lancia la skill sempre nella stessa directory di progetto.** Il datastore `company-mapping-db.csv` vive lì ed è la memoria delle scansioni: all'avvio la skill lo controlla per prima cosa e, per le aziende già mappate, chiede se rigenerare il dossier dallo storico (pochi secondi, zero ricerca) o rifare la ricerca da capo. Directory diverse = memorie diverse, e si perde il beneficio.
 
-**Input:** un elenco di aziende o una singola azienda. Opzionale: l'angolo (default: lead per consulenza AWS). Come prima azione la skill pone una **domanda a risposta multipla Standard/Deep** con le implicazioni di costo e profondità (saltata se il tier è già nella richiesta; senza risposta procede in Standard).
+**Input:** un elenco di aziende o una singola azienda. Opzionale: l'angolo (default: lead per consulenza AWS). Come prima azione la skill pone una **domanda a risposta multipla Standard/Deep/Strategica** con le implicazioni di costo e profondità (saltata se il tier è già nella richiesta; senza risposta procede in Standard).
 
 **Output:** nella directory di lavoro, HTML + PDF + DOCX editabile (e su richiesta il Google Doc nativo su Drive via gws). Naming: singola azienda `{id}.html/.pdf/.docx` (slug dell'azienda, es. `kedrion-biopharma.html`), lista `company-mapping-{data}.*`; un nome indicato dall'utente vince sulla convenzione.
 
 ---
 
-## Standard vs Deep
+## Standard vs Deep vs Strategica
 
-| | Standard (default) | Deep |
-|---|---|---|
-| Copertura | Azienda & finanza, tecnologia & AWS, organigramma essenziale | + layer personale completo dei contatti chiave (percorso, temi, stile, canale), studio del prodotto alla fonte, triangolazione aggressiva |
-| Round di ricerca per wave | 2-3 | 4-6 |
-| Quando | sgrezzare liste lunghe, qualificare | preparare a fondo un singolo account per una call |
+| | Standard (default) | Deep | Strategica |
+|---|---|---|---|
+| Copertura | Azienda & finanza, tecnologia & AWS, organigramma essenziale | + layer personale completo dei contatti chiave (percorso, temi, stile, canale), studio del prodotto alla fonte, triangolazione aggressiva | + Wave D procurement & canale d'ingresso (portale fornitori, acquisti, eventi), organigramma a tre gruppi (IT/Innovation, Procurement, Core business), relazione AWS con domande per il referente di reparto, case multi-cloud |
+| Round di ricerca per wave | 2-3 | 4-6 | 4-6 + Wave D |
+| Quando | sgrezzare liste lunghe, qualificare | preparare a fondo un singolo account per una call | account enterprise da lavorare con un percorso di ingaggio strutturato |
 
-> **Costo del Deep.** Il tier Deep consuma circa **3 volte il tempo e i token** del tier Standard, a parità di azienda. Riferimento misurato: una run Deep su una azienda ha richiesto ~9 minuti e ~150k token di output; lo Standard si attesta intorno a un terzo. Usa Deep sull'account che vale la call, Standard per sgrezzare il resto.
+> **Costo del Deep.** Il tier Deep consuma circa **3 volte il tempo e i token** del tier Standard, a parità di azienda. Riferimento misurato: una run Deep su una azienda ha richiesto ~9 minuti e ~150k token di output; lo Standard si attesta intorno a un terzo. Usa Deep sull'account che vale la call, Standard per sgrezzare il resto. La Strategica costa più del Deep: va scelta per poche aziende alla volta.
 
-L'utente può sempre forzare il tier.
+Standard e Deep sono l'**analisi commerciale** (gestione sales); la Strategica è l'**analisi strategica** (marketing + commerciale + operativa su account grandi). Dettagli in `references/analisi-strategica.md`. L'utente può sempre forzare il tier.
 
 ---
 
 ## Come funziona (flusso a 6 fasi)
 
-0. **Intake & angolo** — prima azione: domanda a risposta multipla Standard/Deep (implicazioni esplicite); poi lista o singola azienda, angolo default Corley con override, crea/riprende `PROGRESS.md`.
+0. **Intake & angolo** — prima azione: domanda a risposta multipla Standard/Deep/Strategica (implicazioni esplicite); poi lista o singola azienda, angolo default Corley con override, crea/riprende `PROGRESS.md`.
 1. **Cross-reference lead Drive** (sempre, prima del web) — cerca nei file lead Corley (shell sul mount locale di Drive se c'è, altrimenti tool Drive con query mirate), fuzzy match sul nome azienda, classifica calda/fredda, estrae lista di provenienza, evento, anno, note, livello AWS, status, account manager, email e telefono. Nel dossier la fonte si cita col nome del file (es. "lead AWS Summit 2026"), mai come "CRM".
-2. **Ricerca web in wave** (fan-out parallelo di sub-agent) — A azienda & finanza (+ trigger di timing, segnali di dimensione), B tecnologia & AWS (+ incumbent), C persone (organigramma; in Deep layer personale + ganci). I grezzi vanno in `raw/`. Su liste lunghe si lavora a lotti di 5-8 aziende (Fasi 2-4 per lotto, PROGRESS aggiornato per lotto): una run interrotta riprende dal primo lotto incompleto.
-3. **Sintesi** — connette i segnali, calcola priorità e ICP fit, deriva pain/leve/contro-leva/mossa/bozza, applica le label, riconcilia i conflitti, dichiara i gap, prepara la riga del datastore.
+2. **Ricerca web in wave** (fan-out parallelo di sub-agent) — A azienda & finanza (+ trigger di timing, segnali di dimensione), B tecnologia & AWS (+ incumbent; in Strategica anche case multi-cloud), C persone (organigramma; in Deep layer personale; in Strategica tre gruppi di figure), D procurement & canale d'ingresso (solo Strategica). I grezzi vanno nella directory del tier (`raw/`, `raw-deep/`, `raw-strategica/`). Su liste lunghe si lavora a lotti di 5-8 aziende (Fasi 2-4 per lotto, PROGRESS aggiornato per lotto): una run interrotta riprende dal primo lotto incompleto.
+3. **Sintesi** — connette i segnali, calcola priorità e ICP fit, deriva pain e leve, applica le label, riconcilia i conflitti, dichiara i gap, prepara la riga del datastore. Niente materiale di ingaggio: il dossier è la fotografia.
 4. **Verifica** — un controllo rilegge i contenuti (claim senza fonte, contraddizioni, dati stale, gap non dichiarati) prima del rendering; a verifica superata le righe vengono scritte nel datastore CSV.
 5. **Output** — HTML dossier + PDF (Chrome headless) + DOCX editabile (pandoc, formato ripensato per il documento di testo).
 
@@ -108,7 +108,7 @@ Ogni affermazione porta una label: `[Dato]` (verificato), `[Stima]` (calcolato c
 
 La skill non butta via quello che ricava. Ogni azienda sintetizzata viene salvata in un unico file CSV locale, `company-mapping-db.csv`, nella directory di lavoro. È la **memoria** della skill: l'HTML e il PDF sono viste su quei dati.
 
-- **Una riga per azienda** (per run): campi piatti (anagrafica, finanza, priorità, perché ora, pain/leve/mossa, bozza apertura, note, gap) più due colonne JSON, `contatti_json` (l'organigramma: persone, fascia decide/influenza/usa, email, telefono, LinkedIn) e `fonti_json`. I testi conservano le label `[Dato]`/`[Stima]`/`[Ipotesi]`, così le card si ricostruiscono identiche.
+- **Una riga per azienda** (per run): campi piatti (anagrafica, finanza, priorità, perché ora, pain/leve, note, gap; in Strategica anche `procurement` e `relazione_aws`) più due colonne JSON, `contatti_json` (l'organigramma: persone, fascia decide/influenza/usa, email, telefono, LinkedIn) e `fonti_json`. I testi conservano le label `[Dato]`/`[Stima]`/`[Ipotesi]`, così le card si ricostruiscono identiche.
 - **Crea o append, dopo la verifica**: se il file non c'è viene creato con l'intestazione, altrimenti si appende; la scrittura avviene solo a verifica superata, così il registro non conserva righe sbagliate. È un registro storico: le righe vecchie non si toccano (audit trail). Su una stessa azienda mappata più volte, in rigenerazione vince la riga più recente (a parità di data, l'ultima appesa).
 - **Locale, non versionato**: è in `.gitignore` perché contiene dati su persone e aziende. Resta sulla macchina, non finisce su git.
 - **Rigenerare senza ricerca**: per ricreare, ri-stilizzare o ri-esportare dossier di aziende già mappate, la skill legge il CSV e renderizza HTML/PDF **senza rifare la ricerca**. Legge pochi KB per azienda invece di rilanciare wave da centinaia di migliaia di token: è la via economica per iterare sulla resa o ricomporre i report. Dettaglio in `references/data-store.md`.
@@ -124,9 +124,10 @@ corley-company-mapping/
     ├── research-principles.md    # source tier, recency, triangolazione
     ├── honesty-protocol.md       # label, no-invenzione, GDPR, creepy test
     ├── lead-crossref.md          # scansione liste lead su Drive, fuzzy match, email/telefono
-    ├── research-waves.md         # Wave A/B/C, scaling Standard/Deep, trigger, incumbent
-    ├── people-mapping.md         # organigramma a fasce, ganci, LinkedIn
-    ├── synthesis.md              # priorità, deal, perché ora, bozza, contro-leva, append al CSV
+    ├── research-waves.md         # Wave A/B/C/D, scaling Standard/Deep/Strategica, trigger, incumbent
+    ├── analisi-strategica.md     # tier Strategica: Wave D procurement, tre gruppi figure, relazione AWS (+ TODO Odoo)
+    ├── people-mapping.md         # organigramma a fasce, layer personale, LinkedIn
+    ├── synthesis.md              # priorità, perché ora, pain/leve, append al CSV
     ├── verification-agent.md     # self-check pre-output
     ├── scheda-template.md        # contratto di stile + generazione PDF
     ├── data-store.md             # datastore CSV: schema, append, rigenerazione senza ricerca

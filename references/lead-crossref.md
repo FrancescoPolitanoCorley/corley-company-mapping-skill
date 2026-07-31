@@ -57,7 +57,7 @@ Avvisa subito l'utente e non bloccarti: prosegui con le sole fonti web. In ogni 
 | Aziende Greenfield e Engaged ({anno}) | Status (ENGAGED/GREENFIELD/Contattato), Outcome e Note, referenti (ruolo/mail/LinkedIn), Account Manager, Data contatto |
 | Contatti Sales Navigator | Campagna (evento), Note, anno |
 | Lista Newsletter clienti | AccountSource (es. AWS Event), AnnualRevenue, NumberOfEmployees |
-| Sottocartelle importazioni (ODOO / AWS APN / SalesForce) e "Moduli di Accredito Training & Liste eventi" | liste presenze e importazioni per evento |
+| Sottocartelle importazioni (ODOO / AWS APN / SalesForce) e "Moduli di Accredito Training & Liste eventi" | liste presenze e importazioni per evento (file esportati su Drive: NON è una query al CRM) |
 | Dossier aziende già sintetizzati | sintesi pre-esistenti su azienda e contatti |
 
 **I nomi sono indicativi, mappa dai campi non dal nome.** I file reali cambiano nome nel tempo: identifica la fonte dai campi che contiene, non dal nome atteso. In particolare un dossier può citare come propria fonte un nome (es. "Lead_Walter-AWS_Summit") che non corrisponde a nessun file con quel nome letterale nella cartella: è la lista lead di quell'evento, cercala per evento/data, non per quel nome.

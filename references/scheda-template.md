@@ -23,7 +23,13 @@ LEVE PER CORLEY: dove tocchiamo un loro problema reale
 NOTE: {verifiche e smentite sui dati di QUESTA azienda: conflitti riconciliati (es. consolidato vs civilistico), precisazioni su un dato o un contatto; ogni caveat per esteso una sola volta, altrove solo rimando}
 GAP & RISCHI: cosa manca + come verificarlo
 FONTI: [link cliccabili]
+
+(solo tier Strategica, dopo LEGAME AWS:)
+PROCUREMENT & CANALE: portale fornitori (link, entità titolare, come accreditarsi) · processo acquisti · eventi e fiere
+RELAZIONE AWS: solo dati web — quello che il web non dà è [Da chiedere ad AWS], con la lista di domande pronta per il referente AWS (le sue risposte restano in nota locale, mai nel dossier)
 ```
+
+I contenuti attesi dei due blocchi Strategica sono definiti in `analisi-strategica.md`.
 
 PRIORITA e ICP FIT sono giudizi, sempre marcati `[Stima]`: nascono da fit con l'ICP, segnali di intent/timing, raggiungibilità del contatto e dimensione potenziale. Servono a ordinare il lavoro e vanno tarati dal sales, non sono dati certi. Nessun "deal stimato" in euro: il valore economico non è deducibile dalla ricerca e va dimensionato dal sales in offerta.
 
@@ -53,11 +59,13 @@ Chiusura: **solo la legenda** (come leggere label, badge, priorità, dati stale)
 
 Il rendering finale è un dossier leggibile e scannabile, non un muro di testo. Il file `references/report-template.html` è l'implementazione di riferimento (template canonico con un'azienda di esempio fittizia): replicane struttura, CSS e classi. Regole fisse.
 
+**Respiro.** Il dossier si scansiona, non si legge: nessun valore di riga (`.val`) oltre ~3 righe di prosa — oltre, si spezza in elenco puntato di 2-5 voci secche o si sposta il dettaglio in un `.sub` su riga propria. Le righe composte con separatore `·` (es. FINANZA) reggono al massimo 3 elementi; dal quarto in poi, una voce per riga. La larghezza di riga del testo corrente non supera ~72ch. Il muro di testo si previene in scrittura: il CSS è solo la rete di sicurezza.
+
 **Estetica.** Stile dossier da analista, sobrio (tono Corley). Sfondo carta caldo, card bianche; serif (Georgia) per i titoli e i nomi azienda, sans di sistema per il testo, monospace maiuscoletto per le label dei campi e numeri tabellari. Primario navy Corley `#1b4f72`, accento caldo `#b5512a` per la parte commerciale. Self-contained (CSS inline), print-friendly, responsive (la striscia fatti e l'organigramma collassano sotto i 760px; il corpo è già a colonna singola).
 
 **Struttura della pagina.**
 - Masthead sticky con titolo, conteggi (aziende · settori · contatti azionabili) e nav ad ancore per azienda.
-- Riga di lead con angolo, profondità in linguaggio piano ("dossier approfondito" per il Deep), data, fonti.
+- Riga di lead con angolo, profondità in linguaggio piano ("dossier approfondito" per il Deep, "analisi strategica" per la Strategica), data, fonti.
 - Tabella riepilogativa (numeri tabellari, badge stato, link all'ancora dell'azienda).
 - Una `<section>` per settore con intestazione, poi una card `<article>` per azienda.
 

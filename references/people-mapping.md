@@ -22,6 +22,8 @@ L'organigramma non è un elenco piatto di nomi, è una mappa che dice al sales c
 
 Questa mappa si costruisce intrecciando i contatti dai lead Drive (Fase 1) con l'organigramma dal web: un contatto caldo nelle liste lead diventa quasi sempre il nodo ★.
 
+**In tier Strategica** l'organigramma copre sempre i tre gruppi di figure (IT & Innovation, Procurement, Core business/Operations, declinati sul settore): definizioni e figure tipiche in `analisi-strategica.md`. Le fasce decide/influenza/usa restano la struttura; i gruppi dicono DOVE cercare le persone.
+
 ## Dati di contatto su ogni persona
 
 - **Contatti presenti nei fogli lead**: riporta sempre email e, se presente, telefono accanto alla persona (nel nodo dell'organigramma e nella scheda). Telefono assente nel foglio si segnala "n.d.", mai inventato.
