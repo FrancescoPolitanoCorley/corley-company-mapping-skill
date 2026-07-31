@@ -32,7 +32,7 @@ La skill è questo repository: il file `SKILL.md` ha il frontmatter (`name`, `de
 Clona il repository e copia la skill in una delle directory che Claude Code legge (la cartella installata deve chiamarsi `corley-company-mapping`, come il `name` nel frontmatter):
 
 ```bash
-# questa skill vive nel repo corley-sales-os (skills/corley-company-mapping)
+git clone git@github.com:FrancescoPolitanoCorley/corley-company-mapping-skill.git
 
 # A livello utente (disponibile in tutte le sessioni)
 mkdir -p ~/.claude/skills
