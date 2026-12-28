@@ -26,6 +26,8 @@ Domanda guida: **"conviene allearsi, e a che condizioni?"** — non "è un buon 
   copertura territoriale/verticale, salute finanziaria (un partner fragile è un rischio di
   filiera), assetti societari (gruppi, M&A in corso: un partner comprato da un competitor
   cambia campo).
+  Le voci PRODOTTO E RICAVI, CLIENTI e PROCESSI si compilano anche per il partner: sono
+  la base della mappa overlap/complementarità (cosa vende e a chi).
 - **Wave B (tecnologia)**: diventa **analisi dell'OFFERTA e della practice**: che servizi
   vendono davvero, che partnership cloud hanno (tier AWS? competency? o Azure/GCP-first?),
   certificazioni, casi studio, verticali presidiati. Output chiave: la **mappa

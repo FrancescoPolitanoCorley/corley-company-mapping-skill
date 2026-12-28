@@ -13,19 +13,22 @@ La skill non deve perdere quello che ricava: ogni azienda sintetizzata viene sal
 Colonne (in quest'ordine):
 
 ```
-id,data_aggiornamento,angolo,tier,azienda,alias,settore,sede,dimensione,dipendenti,ricavi,ricavi_anno,ricavi_label,utile_perdita,utile_label,situazione_finanziaria,salute,gruppo_round,tech_ai,incumbent,legame_aws,lead_stato,lead_evento,lead_anno,lead_lista,lead_status,lead_account_manager,perche_ora,icp_fit,priorita,pain,leve,note,gap_rischi,contatti_json,fonti_json,procurement,relazione_aws
+id,data_aggiornamento,angolo,tier,azienda,alias,settore,sede,dimensione,dipendenti,ricavi,ricavi_anno,ricavi_label,utile_perdita,utile_label,situazione_finanziaria,salute,gruppo_round,tech_ai,incumbent,legame_aws,lead_stato,lead_evento,lead_anno,lead_lista,lead_status,lead_account_manager,perche_ora,icp_fit,priorita,pain,leve,note,gap_rischi,contatti_json,fonti_json,procurement,relazione_aws,prodotto_ricavi,clienti,processi
 ```
 
-Le ultime due (`procurement`, `relazione_aws`) sono i blocchi del tier Strategica:
-restano vuote nelle run Standard e Deep.
+`procurement` e `relazione_aws` sono i blocchi del tier Strategica: restano vuote nelle
+run Standard e Deep. Le ultime tre (`prodotto_ricavi`, `clienti`, `processi`) sono le voci
+di business della scheda (PRODOTTO E RICAVI, CLIENTI, PROCESSI): si compilano in ogni tier.
 
 Compatibilità: i CSV creati prima della v1.4.0 possono avere colonne rimosse (`deal_stimato`, `contro_leva`, `mossa`, `bozza_apertura`) e le colonne `crm_*` al posto di `lead_*` (senza `lead_lista`). Se il file esistente ha la vecchia intestazione, mantieni LA SUA intestazione (campi rimossi vuoti, `crm_*` = i corrispondenti `lead_*`); in rigenerazione le colonne legacy si leggono con la stessa mappatura.
 
 **Colonne del tier Strategica**: `procurement` e `relazione_aws`, in coda all'intestazione canonica (sopra). Se il file esistente non le ha, mantieni la sua intestazione e riversa i due blocchi nel campo `note` con prefisso `PROCUREMENT:` / `RELAZIONE AWS:`; **in rigenerazione**, se `tier=Strategica` e i blocchi stanno in `note` con quei prefissi, estraili e rendili nelle loro sezioni della scheda, non dentro il callout note. `tier` vale `Strategica`. Le risposte del referente AWS non entrano mai nel CSV (vedi `analisi-strategica.md`: nota locale).
 
+**Colonne di business**: `prodotto_ricavi`, `clienti` e `processi`, in coda all'intestazione canonica (sopra), con le label inline come gli altri campi testuali. Se il file esistente non le ha, mantieni la sua intestazione e riversa le tre voci nel campo `note` con prefisso `PRODOTTO E RICAVI:` / `CLIENTI:` / `PROCESSI:`; **in rigenerazione**, se stanno in `note` con quei prefissi, estraile e rendile nelle loro righe della scheda, non dentro il callout note. Una riga scritta prima che le voci esistessero non le ha né in colonna né in `note`: in rigenerazione le tre righe della scheda si rendono come gap ("non rilevato in questa mappatura: serve un aggiornamento della ricerca"), mai omesse e mai riempite a memoria.
+
 - `id`: slug stabile dell'azienda (kebab-case, senza forma societaria: "Kedrion Biopharma" → `kedrion-biopharma`). Le run successive sulla stessa azienda riusano lo stesso `id`.
 - `data_aggiornamento`: data della run (YYYY-MM-DD).
-- I campi testuali (`ricavi`, `pain`, `leve`, `note`, ...) **mantengono le label inline** `[Dato]`/`[Stima]`/`[Ipotesi]` così la card si ricostruisce identica.
+- I campi testuali (`ricavi`, `prodotto_ricavi`, `clienti`, `processi`, `pain`, `leve`, `note`, ...) **mantengono le label inline** `[Dato]`/`[Stima]`/`[Ipotesi]` così la card si ricostruisce identica.
 - `priorita` (Alta/Media/Bassa), `icp_fit`: i giudizi, già con `[Stima]`.
 - `lead_stato`: `CALDA`/`FREDDA`/`NON VERIFICATO`. `lead_lista`: nome breve del file lead di provenienza (es. "lead AWS Summit 2026"). `perche_ora`: il trigger di timing.
 - `contatti_json`: array JSON, un oggetto per persona dell'organigramma:
@@ -45,7 +48,7 @@ Esempio (Python, append-safe):
 
 ```python
 import csv, os, json
-COLS = ["id","data_aggiornamento","angolo","tier","azienda","alias","settore","sede","dimensione","dipendenti","ricavi","ricavi_anno","ricavi_label","utile_perdita","utile_label","situazione_finanziaria","salute","gruppo_round","tech_ai","incumbent","legame_aws","lead_stato","lead_evento","lead_anno","lead_lista","lead_status","lead_account_manager","perche_ora","icp_fit","priorita","pain","leve","note","gap_rischi","contatti_json","fonti_json","procurement","relazione_aws"]
+COLS = ["id","data_aggiornamento","angolo","tier","azienda","alias","settore","sede","dimensione","dipendenti","ricavi","ricavi_anno","ricavi_label","utile_perdita","utile_label","situazione_finanziaria","salute","gruppo_round","tech_ai","incumbent","legame_aws","lead_stato","lead_evento","lead_anno","lead_lista","lead_status","lead_account_manager","perche_ora","icp_fit","priorita","pain","leve","note","gap_rischi","contatti_json","fonti_json","procurement","relazione_aws","prodotto_ricavi","clienti","processi"]
 # row = dict con i campi della scheda; "contatti" e "fonti" sono liste Python (vengono serializzate qui)
 row = {"id": "kedrion-biopharma", "data_aggiornamento": "2026-06-09", "contatti": [], "fonti": []}  # esempio
 path = "company-mapping-db.csv"

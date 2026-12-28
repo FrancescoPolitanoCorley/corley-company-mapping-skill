@@ -24,6 +24,7 @@
 - [ ] Stale figures (>12-18 months) are flagged.
 - [ ] Data gaps are declared explicitly with "how to verify"; no fabricated values.
 - [ ] Source conflicts are reconciled out loud.
+- [ ] Each scheda has PRODOTTO E RICAVI, CLIENTI and PROCESSI filled with labelled facts (or a declared gap with "how to verify"): from the scheda alone a sales rep can answer how the company makes money, who its customers are, and which processes hold its business up. The three entries contain no call questions, hooks or pitches; they are stored in the `prodotto_ricavi`/`clienti`/`processi` CSV columns and survive regeneration.
 - [ ] People are classified decisore/influencer/utente.
 - [ ] Deep tier produces complete person cards (canale, stile, temi, percorso) from public sources; any personal info passes the creepy test. The dossier text never names internal jargon (tier, wave, creepy test).
 - [ ] Each scheda ends with a clickable sources list.

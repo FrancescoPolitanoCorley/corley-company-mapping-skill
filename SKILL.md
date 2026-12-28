@@ -42,7 +42,7 @@ Leggi `references/honesty-protocol.md` all'inizio della sessione: le sue regole 
 
 **Seconda azione: chiedi la profondità con una domanda a risposta multipla** (tool AskUserQuestion se disponibile; altrimenti stampala in chat e attendi la risposta). Salta la domanda solo se l'utente ha già dichiarato il tier nella richiesta. Le tre opzioni, con implicazioni esplicite:
 
-1. **Standard (consigliata per liste)** — qualifica essenziale: azienda & finanza, tecnologia & AWS, organigramma con contatto prioritario (senza layer personale). 2-3 round di ricerca per wave. Costa circa un terzo del Deep in tempo e token. Serve a sgrezzare e ordinare la coda di lavoro.
+1. **Standard (consigliata per liste)** — qualifica essenziale: azienda & finanza, business del prospect (prodotto e ricavi, clienti, processi), tecnologia & AWS, organigramma con contatto prioritario (senza layer personale). 2-3 round di ricerca per wave. Costa circa un terzo del Deep in tempo e token. Serve a sgrezzare e ordinare la coda di lavoro.
 2. **Deep (consigliata per un singolo account da preparare per una call)** — tutto lo Standard più: layer personale dei contatti chiave (percorso, temi pubblici, stile, canale), studio del prodotto alla fonte (docs, repository, demo), triangolazione aggressiva, schede persona complete. 4-6 round per wave. Costa ~3x lo Standard (riferimento misurato: ~9 minuti e ~150k token per azienda).
 3. **Strategica (consigliata per account enterprise da lavorare con un percorso strutturato)** — tutto il Deep più i moduli di `references/analisi-strategica.md`: Wave D procurement & canale d'ingresso (portale fornitori, processo acquisti, eventi), organigramma esteso ai tre gruppi di figure (IT/Innovation, Procurement, Core business/Operations), blocco relazione AWS con le domande pronte per il referente AWS di reparto, case multi-cloud. Costa più del Deep (riferimento misurato non ancora disponibile): va scelta per poche aziende alla volta — **con più di 3 aziende chiedi conferma esplicita anche a tier già dichiarato**; su una PMI senza procurement strutturato consiglia il Deep.
 
@@ -91,14 +91,14 @@ Prima di qualunque ricerca web, leggi `references/lead-crossref.md` ed esegui la
 
 Leggi `references/research-waves.md` e `references/research-principles.md`: lì vivono il dispatch dei sub-agent (tool Task), la regola dei lotti per le liste lunghe (oltre ~8 aziende: lotti di 5-8, ciclo Fasi 2-4 per lotto, rendering unico alla fine), il fallback senza sub-agent, i path dei grezzi (`raw/{slug}/`, e `raw-deep/{slug}/` per il Deep su azienda già coperta) e il template di prompt per gli agent.
 
-- Wave A: azienda e finanza (business, dimensione, ricavi e utile datati, gruppo, round, salute, trigger di timing, segnali di dimensione).
+- Wave A: azienda e finanza (business, dimensione, ricavi e utile datati, gruppo, round, salute, trigger di timing, segnali di dimensione) e i fatti di business del prospect: prodotto e ricavi, clienti, processi.
 - Wave B: tecnologia e AWS (maturità cloud, stack, iniziative AI pubbliche, legame AWS, incumbent).
 - Wave C: persone (organigramma, decisore/influencer/utente, contatti prioritari; in Deep layer personale: percorso, temi, stile, canale; in Strategica estesa ai tre gruppi di figure). Leggi `references/people-mapping.md` all'avvio di questa wave.
 - Wave D (solo Strategica): procurement & canale d'ingresso (portale fornitori, processo acquisti, eventi e fiere). Regole in `references/analisi-strategica.md`.
 
 ### Fase 3 — Sintesi
 
-Leggi `references/synthesis.md` e `references/scheda-template.md`. Leggi tutti i grezzi della run corrente (`raw/` o, per il Deep su azienda già coperta, `raw-deep/`), connetti i segnali tra le wave, riconcilia i conflitti, applica le label e le date, deriva la lettura dalle nostre angolazioni (ICP fit, pain, leve). La sintesi è ragionamento, non formattazione. Il dossier è la fotografia del cliente: niente materiale di ingaggio (bozze email, mosse, ganci, contro-leve). Per ogni azienda **prepara la riga del datastore** come da `references/data-store.md`: l'append avviene solo a verifica superata (Fase 4).
+Leggi `references/synthesis.md` e `references/scheda-template.md`. Leggi tutti i grezzi della run corrente (`raw/` o, per il Deep su azienda già coperta, `raw-deep/`), connetti i segnali tra le wave, riconcilia i conflitti, applica le label e le date, scrivi le tre voci di business (prodotto e ricavi, clienti, processi) come fatti, deriva la lettura dalle nostre angolazioni (ICP fit, pain, leve). La sintesi è ragionamento, non formattazione. Il dossier è la fotografia del cliente: niente materiale di ingaggio (bozze email, mosse, ganci, contro-leve). Per ogni azienda **prepara la riga del datastore** come da `references/data-store.md`: l'append avviene solo a verifica superata (Fase 4).
 
 ### Fase 4 — Verifica
 
