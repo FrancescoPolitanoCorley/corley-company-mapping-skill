@@ -14,6 +14,14 @@ Un round di ricerca è un ciclo di query, fetch e valutazione dei risultati: si 
 
 Obiettivo: capire cosa fa davvero l'azienda, il modello di business, la dimensione, i dipendenti, ricavi e utile aggiornati e datati, il gruppo di appartenenza, i round di investimento e lo stato di salute finanziaria. Fonti: visure e bilanci (Tier 1 per le private), comunicati e relazioni FY (per le quotate).
 
+Cattura sempre, in ogni tier, i **fatti di business** che alimentano le voci PRODOTTO E RICAVI, CLIENTI e PROCESSI della scheda:
+
+- **Prodotto e ricavi**: cosa vende, linee di offerta, modello di prezzo (licenza, canone, a consumo, a commessa, listino), cosa dichiara di voler lanciare. Dove guardare: sito e pagine prodotto, listini pubblici, bilancio e nota integrativa (ripartizione dei ricavi per linea o area), comunicati.
+- **Clienti**: a chi vende (segmenti, nomi pubblici), canali (diretto, rete vendita, distributori, e-commerce, marketplace), partner che lo portano sul mercato. Dove guardare: pagine clienti e referenze, case study pubblici (suoi e dei suoi fornitori), nota integrativa (concentrazione dei ricavi, quota estero), pagine partner.
+- **Processi**: i processi che reggono il business (produzione, logistica, vendita, assistenza) e i segnali che siano manuali, datati o in mano a poche persone. Dove guardare: annunci di lavoro (mansioni e strumenti richiesti), relazione sulla gestione, interviste e case study, pagine su stabilimenti e sedi.
+
+Un processo dedotto da un annuncio di lavoro è `[Ipotesi]`, non `[Dato]`. Quello che non si trova si dichiara come gap, con come verificarlo. Nel grezzo vanno solo fatti: niente domande o stimoli per la call.
+
 Cattura anche i **trigger di timing** ("perché ora"): operazioni M&A, round recenti, nomine di nuovi C-level, espansioni, scadenze o cambi di contratto. E i **segnali di dimensione del deal**: numero dipendenti, fatturato, scala dell'IT, che servono alla sintesi per stimare la banda di deal.
 
 ## Wave B — Tecnologia & AWS
@@ -32,7 +40,7 @@ processo acquisti, eventi e fiere dove l'azienda è presente. Regole e output at
 
 ## Scaling Standard vs Deep vs Strategica
 
-- Standard: Wave A + Wave B + organigramma essenziale (Wave C) con contatto prioritario. 2-3 round di ricerca per wave.
+- Standard: Wave A (inclusi i fatti di business: prodotto e ricavi, clienti, processi) + Wave B + organigramma essenziale (Wave C) con contatto prioritario. 2-3 round di ricerca per wave.
 - Deep: aggiunge il layer personale completo dei contatti chiave, lo studio del prodotto alla fonte e una triangolazione più aggressiva. 4-6 round per wave.
 - Strategica: come il Deep, più la Wave D, la Wave C estesa ai tre gruppi di figure e la Wave B estesa ai case multi-cloud (vedi `analisi-strategica.md`). Il costo extra si paga scegliendola per poche aziende alla volta.
 - L'override dell'utente vince sempre.

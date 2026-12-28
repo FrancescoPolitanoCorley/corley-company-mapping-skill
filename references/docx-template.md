@@ -40,6 +40,11 @@ Link rapidi: [sito](url) · [LinkedIn azienda](url) · [GitHub/docs](url) · [bi
 ## Finanza
 {paragrafo: numeri datati, situazione, caveat spiegato una volta}
 
+## Prodotto, clienti e processi
+**Prodotto e ricavi** — {cosa vende, linee di offerta, modello di prezzo, cosa dichiara di voler lanciare, con label}
+**Clienti** — {segmenti, nomi pubblici, canali, partner che lo portano sul mercato, con label}
+**Processi** — {i processi che reggono il business e dove risultano manuali, datati o in mano a poche persone, con label; il gap dichiarato dove il web non basta}
+
 ## Tecnologia & AI
 {paragrafo: maturità cloud, stack, iniziative AI, incumbent}
 

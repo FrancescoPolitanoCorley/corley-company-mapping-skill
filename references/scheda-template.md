@@ -14,6 +14,9 @@ PERCHE ORA: {trigger di timing: M&A, round, nuovo CxO, hiring cloud, rinnovo con
 ANAGRAFICA: sede / dimensione / dipendenti
 FINANZA: ricavi {anno} [label] · utile o perdita [label] · situazione finanziaria · stato di salute
 GRUPPO/ROUND: {appartenenza a gruppo, round, controllo}
+PRODOTTO E RICAVI: cosa vende · linee di offerta · modello di prezzo · cosa dichiara di voler lanciare [label]
+CLIENTI: a chi vende: segmenti · nomi pubblici · canali · partner che lo portano sul mercato [label]
+PROCESSI: i processi che reggono il business (produzione, logistica, vendita, assistenza) · dove risultano manuali, datati o in mano a poche persone [label]
 TECNOLOGIA & AI: maturità cloud · iniziative AI {fonte} · incumbent/stack attuale
 LEGAME AWS: {case study / partnership / utilizzo} [label]
 CONTATTI: organigramma a fasce decide/influenza/usa + contatto consigliato (vedi sotto)
@@ -30,6 +33,8 @@ RELAZIONE AWS: solo dati web — quello che il web non dà è [Da chiedere ad AW
 ```
 
 I contenuti attesi dei due blocchi Strategica sono definiti in `analisi-strategica.md`.
+
+PRODOTTO E RICAVI, CLIENTI e PROCESSI sono voci di fatti sul business del prospect, obbligatorie in ogni tier: letta la scheda, il sales sa come l'azienda fa i soldi, chi sono i suoi clienti e quali processi la tengono in piedi, senza aprire altre fonti. Ogni affermazione porta la sua label: un cliente citato sul sito o in un case study è `[Dato]`; il peso di una linea sui ricavi ricavato da noi è `[Stima]`; un processo manuale dedotto da un annuncio di lavoro è `[Ipotesi]` (l'annuncio esiste, ma la voce afferma il processo: la label segue l'affermazione, non la fonte). Una voce non resta mai vuota: dove il web non basta, riporta il gap in poche parole (es. "clienti non pubblici") e il "come verificarlo" sta in GAP & RISCHI. Restano fatti: niente domande da fare in call, stimoli o agganci a un'offerta Corley (la lettura per Corley sta in PAIN POINT e LEVE).
 
 PRIORITA e ICP FIT sono giudizi, sempre marcati `[Stima]`: nascono da fit con l'ICP, segnali di intent/timing, raggiungibilità del contatto e dimensione potenziale. Servono a ordinare il lavoro e vanno tarati dal sales, non sono dati certi. Nessun "deal stimato" in euro: il valore economico non è deducibile dalla ricerca e va dimensionato dal sales in offerta.
 
@@ -76,7 +81,7 @@ Il rendering finale è un dossier leggibile e scannabile, non un muro di testo. 
 - Riga di **link rapidi** (`.quick`) sotto la descrizione: sito, LinkedIn aziendale, GitHub/docs se rilevanti, portale bilanci/visura. Sono le risorse che il sales apre per primo: a un click, non sepolte nel footer. In più, le fonti chiave si linkano **inline vicino al dato che sostengono** (es. il portale bilanci accanto al ricavo, il podcast accanto alla citazione): la lista fonti in fondo resta l'elenco completo, non l'unico accesso.
 - Striscia di fatti chiave (`.stats`, griglia a 6): Sede · Dimensione · Ricavi · Utile/Risultato · Salute · AWS. Leggibili a colpo d'occhio. Nella striscia vanno solo numeri verificati o stime solide: un numero con caveat forte (es. un utile single-source da verificare) NON va in evidenza, perché è quello che il sales ricorda e cita; al suo posto un dato verificato che vende (es. la crescita %), il dettaglio col caveat sta nella riga Finanza.
 - Callout `.why` ("Perché ora") subito sotto la striscia: il trigger di timing in una riga. Alla domanda "chi contatto per primo?" risponde l'organigramma (nodo ★ e percorso). Attenzione: `.why` è un flex container, quindi tutto il contenuto dopo il `<b>` va racchiuso in un unico `<span>` (testo e tag sciolti diventano flex item separati e il testo si spezza in colonne).
-- Corpo a **colonna singola**: i blocchi descrittivi come righe `label / valore` (`.row`), l'organigramma e le schede persona in `.main`; a seguire la sezione evidenziata `.rail` "Per Corley" a tutta larghezza con ICP fit / Pain / Leve: la lettura dalle nostre angolazioni (AWS, innovazione tecnologica). Niente materiale di ingaggio: il dossier è la fotografia del cliente, le mosse le decide il sales. Il layout a due colonne è stato abbandonato: senza la parte di ingaggio non c'è più una "rail operativa" da tenere a fianco, e la colonna unica legge meglio sia a schermo sia in PDF.
+- Corpo a **colonna singola**: i blocchi descrittivi come righe `label / valore` (`.row`) nell'ordine Finanza · Prodotto e ricavi · Clienti · Processi · Tech & AI · AWS, l'organigramma e le schede persona in `.main`; a seguire la sezione evidenziata `.rail` "Per Corley" a tutta larghezza con ICP fit / Pain / Leve: la lettura dalle nostre angolazioni (AWS, innovazione tecnologica). Niente materiale di ingaggio: il dossier è la fotografia del cliente, le mosse le decide il sales. Il layout a due colonne è stato abbandonato: senza la parte di ingaggio non c'è più una "rail operativa" da tenere a fianco, e la colonna unica legge meglio sia a schermo sia in PDF.
 - Il campo NOTE si rende come callout a tutta larghezza (riusa lo stile `.gap`) etichettato "Verifiche sui dati", subito sopra Gap & rischi: dentro la colonna, dopo le schede persona, sembrerebbe riferito all'ultima persona invece che all'azienda.
 - Callout `.gap` (bordo tratteggiato) per Gap & rischi.
 - Footer `.src` con le fonti come chip-link.

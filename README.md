@@ -13,6 +13,7 @@ Per ogni azienda, una scheda con:
 - **Priorità** (Alta/Media/Bassa), per ordinare la coda di lavoro, con il perché quando diverge dal fit (es. alta per timing, non per dimensione). Il valore economico del lead non viene stimato: lo dimensiona il sales in offerta.
 - **Perché ora**: il trigger di timing, senza riferimenti relativi al presente (il dossier non deve invecchiare). Alla domanda "chi contatto per primo?" risponde l'organigramma (contatto ★ e percorso).
 - Anagrafica, **finanza datata**, salute, gruppo/round.
+- **Prodotto e ricavi, clienti, processi**: come l'azienda fa i soldi, a chi vende e quali processi reggono il suo business (e dove risultano manuali, datati o in mano a poche persone). Solo fatti con label: gli stimoli per la call si preparano a parte.
 - **Tecnologia & AI**, incumbent attuale, **legame con AWS**.
 - **Organigramma a fasce** Decide / Influenza / Usa con solo le persone rilevanti per la decisione: contatto consigliato (★), nodi "fantasma" per decisori non raggiungibili, riga "percorso" (chi contattare per primo, dove arrivare); contractor e figure di contorno in una riga sotto. Email e telefono per i contatti presenti nei fogli lead; link LinkedIn solo se verificato.
 - Rail **"Per Corley"**: ICP fit, pain, leve — la fotografia del cliente dalle nostre angolazioni. Niente materiale di ingaggio (bozze email, mosse, ganci): l'approccio lo decide il sales. Restano stile, temi e canale dei contatti, per calibrare tono e linguaggio.
@@ -79,7 +80,7 @@ Frase tipo: *"mappa queste aziende: …"*, *"qualifica questi lead"*, *"prepara 
 
 | | Standard (default) | Deep | Strategica |
 |---|---|---|---|
-| Copertura | Azienda & finanza, tecnologia & AWS, organigramma essenziale | + layer personale completo dei contatti chiave (percorso, temi, stile, canale), studio del prodotto alla fonte, triangolazione aggressiva | + Wave D procurement & canale d'ingresso (portale fornitori, acquisti, eventi), organigramma a tre gruppi (IT/Innovation, Procurement, Core business), relazione AWS con domande per il referente di reparto, case multi-cloud |
+| Copertura | Azienda & finanza, business del prospect (prodotto e ricavi, clienti, processi), tecnologia & AWS, organigramma essenziale | + layer personale completo dei contatti chiave (percorso, temi, stile, canale), studio del prodotto alla fonte, triangolazione aggressiva | + Wave D procurement & canale d'ingresso (portale fornitori, acquisti, eventi), organigramma a tre gruppi (IT/Innovation, Procurement, Core business), relazione AWS con domande per il referente di reparto, case multi-cloud |
 | Round di ricerca per wave | 2-3 | 4-6 | 4-6 + Wave D |
 | Quando | sgrezzare liste lunghe, qualificare | preparare a fondo un singolo account per una call | account enterprise da lavorare con un percorso di ingaggio strutturato |
 
@@ -108,7 +109,7 @@ Ogni affermazione porta una label: `[Dato]` (verificato), `[Stima]` (calcolato c
 
 La skill non butta via quello che ricava. Ogni azienda sintetizzata viene salvata in un unico file CSV locale, `company-mapping-db.csv`, nella directory di lavoro. È la **memoria** della skill: l'HTML e il PDF sono viste su quei dati.
 
-- **Una riga per azienda** (per run): campi piatti (anagrafica, finanza, priorità, perché ora, pain/leve, note, gap; in Strategica anche `procurement` e `relazione_aws`) più due colonne JSON, `contatti_json` (l'organigramma: persone, fascia decide/influenza/usa, email, telefono, LinkedIn) e `fonti_json`. I testi conservano le label `[Dato]`/`[Stima]`/`[Ipotesi]`, così le card si ricostruiscono identiche.
+- **Una riga per azienda** (per run): campi piatti (anagrafica, finanza, prodotto e ricavi, clienti, processi, priorità, perché ora, pain/leve, note, gap; in Strategica anche `procurement` e `relazione_aws`) più due colonne JSON, `contatti_json` (l'organigramma: persone, fascia decide/influenza/usa, email, telefono, LinkedIn) e `fonti_json`. I testi conservano le label `[Dato]`/`[Stima]`/`[Ipotesi]`, così le card si ricostruiscono identiche.
 - **Crea o append, dopo la verifica**: se il file non c'è viene creato con l'intestazione, altrimenti si appende; la scrittura avviene solo a verifica superata, così il registro non conserva righe sbagliate. È un registro storico: le righe vecchie non si toccano (audit trail). Su una stessa azienda mappata più volte, in rigenerazione vince la riga più recente (a parità di data, l'ultima appesa).
 - **Locale, non versionato**: è in `.gitignore` perché contiene dati su persone e aziende. Resta sulla macchina, non finisce su git.
 - **Rigenerare senza ricerca**: per ricreare, ri-stilizzare o ri-esportare dossier di aziende già mappate, la skill legge il CSV e renderizza HTML/PDF **senza rifare la ricerca**. Legge pochi KB per azienda invece di rilanciare wave da centinaia di migliaia di token: è la via economica per iterare sulla resa o ricomporre i report. Dettaglio in `references/data-store.md`.
